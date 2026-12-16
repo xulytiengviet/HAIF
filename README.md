@@ -10,7 +10,7 @@ Khung vận hành hỗn hợp người–AI và SDK kiểm soát đầu ra cho �
 2. Đánh giá S/V/C/D, quyết định tầng tự chủ, dự toán công sức kiểm định và kế hoạch quay lui.
 3. AI hỗ trợ hoặc sản xuất trong phạm vi đã giao; lưu nguồn, phiên bản AI, đầu vào và hash prompt (không cần lưu nội dung nhạy cảm).
 4. Kiểm tra kỹ thuật, nguồn dữ liệu, quyền, bảo mật; tạo tệp bằng chứng gắn digest.
-5. Hai người ký Ed25519 độc lập vào cùng hồ sơ; HAIF kiểm tra chữ ký, khóa tin cậy, hash bytes, thời hạn, tier, điều kiện kiểm định và hồ sơ.
+5. Hai người ký Ed25519 độc lập vào cùng hồ sơ; HAIF kiểm tra chữ ký, khóa tin cậy, hash bytes, thời hạn, tier, profile/rủi ro bắt buộc từ context tin cậy, điều kiện kiểm định và hồ sơ.
 6. Chỉ phát hành qua chính sách gate đáng tin cậy. Nếu BLOCK: cô lập, sửa, hạ tier, kiểm tra và duyệt lại.
 
 ## Kiến trúc
@@ -50,7 +50,7 @@ const ceiling = classify({
   structuredness:'high', verifiability:'high', consequence:'high', capability:'unproven'
 }); // 0: AI-restricted
 // Hồ sơ thật, artifact bytes, Map digest->bytes và trust store do tổ chức cấp
-const result = validate(envelope, {artifact, evidenceBytes, trust, expected});
+const result = validate(envelope, {artifact, evidenceBytes, trust, expected}); // preflight
 enforce(envelope, {artifact, evidenceBytes, trust, expected}); // throws on BLOCK
 ~~~
 

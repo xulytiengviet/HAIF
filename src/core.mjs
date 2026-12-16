@@ -7,6 +7,7 @@ const deepFreeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(deepFre
 export const PROFILE = deepFreeze(JSON.parse(readFileSync(new URL('../profiles/cvnss.json', import.meta.url))));
 export const ALPHABET = PROFILE.base27.alphabet;
 const require = createRequire(import.meta.url);
+const authorized = new WeakSet();
 const integer = (x, min, max, label) => {
   if (!Number.isSafeInteger(x) || x < min || x > max) throw new RangeError(label);
   return x;
@@ -72,10 +73,11 @@ export function assertOracle(path) {
     if(key!=='sha256' && a[key]!==value) throw new Error('oracle audit '+key);
   }
   if(!t.ok || t.tests!==23 || t.failures.length) throw new Error('oracle self-test');
+  authorized.add(c);
   return c;
 }
 export function convertVerified(c,input,mode='cqn') {
-  if(typeof input!=='string'|| typeof c?.convert!=='function') throw new TypeError('input/oracle');
+  if(typeof input!=='string'|| !authorized.has(c)) throw new TypeError('input/oracle');
   if(!['cqn','cvn','cvss'].includes(mode)) throw new RangeError('mode');
   if(!input.isWellFormed()) throw new TypeError('invalid Unicode scalar');
   const normalized=input.normalize('NFC'), result=c.convert(normalized,mode);

@@ -33,7 +33,7 @@ node src/cli.mjs attest unsigned.json long-ngo owner owner-private.pem owner-sig
 node src/cli.mjs attest owner-signed.json independent-reviewer reviewer reviewer-private.pem signed.json
 node src/cli.mjs verify signed.json artifact.tar evidence/ /trusted/trust.json /trusted/context.json
 ~~~
-Tệp context bắt buộc về mặt vận hành sản xuất dù có thể bỏ qua khi demo: {"project":"repo","taskId":"T-001","sourceRevision":"git-commit-sha"}. Chỉ định các trường từ release planner tin cậy, không lấy lại từ envelope. Lệnh attest không xác nhận hồ sơ đúng; signer phải review artifact, evidence và context trước. Không overwrite file output. Verify exit 0 PASS, 2 BLOCK.
+Tệp context bắt buộc khi CLI verify hoặc enforce: {"project":"repo","taskId":"T-001","sourceRevision":"git-commit-sha","requiredProfiles":["code","cvnss4"],"maxTier":2,"minimumConsequence":"medium"}. Các profile, hậu quả tối thiểu và tier tối đa do release planner quy định để ngăn hạ profile/rủi ro trong hồ sơ. validate không có context chỉ dùng để kiểm tra sơ bộ, không được dùng quyết định phát hành. Chỉ định các trường từ release planner tin cậy, không lấy lại từ envelope. Lệnh attest không xác nhận hồ sơ đúng; signer phải review artifact, evidence và context trước. Không overwrite file output. Verify exit 0 PASS, 2 BLOCK.
 Evidence bytes lưu theo hash (không extension), chẳng hạn evidence/<sha256>. SDK nhận Map<string,Uint8Array>; artifact truyền Buffer/Uint8Array. Có thể duyệt hồ sơ không có AI nhưng vẫn phải phân loại, ký, test.
 
 ## JS API

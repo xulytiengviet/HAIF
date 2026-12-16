@@ -49,7 +49,9 @@ test('higher tier history and human competence',()=>{
 test('canonical JSON deterministic / reject malformed',()=>{assert.equal(canonical({b:1,a:2}),'{"a":2,"b":1}');assert.throws(()=>canonical(NaN));assert.throws(()=>canonical([,]));assert.throws(()=>{PROFILE.oracle.baseRows=0;});});
 test('approval validity window and context binding',()=>{
   const f=fixture();
-  f.options.expected={project:'demo-project',taskId:'DEMO-1',sourceRevision:'demo-rev'};passes(f);
+  f.options.expected={project:'demo-project',taskId:'DEMO-1',sourceRevision:'demo-rev',requiredProfiles:['code'],maxTier:1,minimumConsequence:'low'};passes(f);
   f.options.expected.taskId='OTHER';blocked(f,'CONTEXT_MISMATCH');
   f.options.expected.taskId='DEMO-1';f.record.expiresAt='2000-01-01';blocked(f,'APPROVAL_WINDOW');
 });
+
+test('trusted release context prevents profile and risk downgrades',()=>{const f=fixture();passes(f);f.options.expected.requiredProfiles=['code','cvnss4'];blocked(f,'CONTEXT_PROFILE');f.options.expected.requiredProfiles=['code'];f.options.expected.maxTier=0;blocked(f,'CONTEXT_RISK');f.options.expected.maxTier=4;f.options.expected.minimumConsequence='high';blocked(f,'CONTEXT_RISK');delete f.options.expected;assert.throws(()=>enforce(f.seal(),f.options),/EXPECTED_CONTEXT/);});

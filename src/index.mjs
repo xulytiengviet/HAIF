@@ -77,8 +77,12 @@ export function validate(envelope,{artifact, evidenceBytes, trust, expected, now
     const created=Date.parse(r.createdAt),expires=Date.parse(r.expiresAt),current=now.getTime();
     need(Number.isFinite(created)&&Number.isFinite(expires)&&created<=current&&current<expires&&expires-created<=30*86400000,'APPROVAL_WINDOW');
     if(expected){
-      need(id(expected.project)&&id(expected.taskId)&&id(expected.sourceRevision),'EXPECTED_CONTEXT');
+      need(id(expected.project)&&id(expected.taskId)&&id(expected.sourceRevision)&&
+        Array.isArray(expected.requiredProfiles)&&expected.requiredProfiles.length>0&&expected.requiredProfiles.every(p=>own(PROFILE.profiles,p))&&
+        tiers.includes(expected.maxTier)&&own(ranks,expected.minimumConsequence),'EXPECTED_CONTEXT');
       need(expected.project===r.project&&expected.taskId===r.taskId&&expected.sourceRevision===r.provenance?.sourceRevision,'CONTEXT_MISMATCH');
+      need(Array.isArray(r.profiles)&&expected.requiredProfiles?.every(p=>r.profiles.includes(p)),'CONTEXT_PROFILE');
+      need(r.tier<=expected.maxTier&&ranks[r.decision?.consequence]>=ranks[expected.minimumConsequence],'CONTEXT_RISK');
     }
 
     need(trust&&typeof trust==='object','TRUST_REQUIRED');
@@ -139,4 +143,4 @@ export function validate(envelope,{artifact, evidenceBytes, trust, expected, now
   }catch(e){issues.push('INVALID_RECORD:'+e.message);}
   return {ok:issues.length===0, decision:issues.length?'BLOCK':'PASS', issues};
 }
-export function enforce(envelope,options){const result=validate(envelope,options);if(!result.ok)throw Object.assign(new Error('HAIF BLOCK: '+result.issues.join(', ')),{result});return result;}
+export function enforce(envelope,options){if(!options?.expected)throw new Error('HAIF BLOCK: EXPECTED_CONTEXT');const result=validate(envelope,options);if(!result.ok)throw Object.assign(new Error('HAIF BLOCK: '+result.issues.join(', ')),{result});return result;}

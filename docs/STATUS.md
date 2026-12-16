@@ -4,7 +4,7 @@ Reference SDK candidate; không phải chứng nhận độc lập.
 
 | Gate | Kết quả |
 |---|---|
-| Node reference tests | 30/30 local PASS (Node 24) |
+| Node reference tests | 32/32 local PASS (Node 24) |
 | B27 | 27/27 ký hiệu roundtrip |
 | CRT108 | 108/108 roundtrip; 11.664 cặp kiểm tra cộng và nhân |
 | CDC-T5 | 243/243 mã hợp lệ + negative/padding |

@@ -18,5 +18,5 @@ export function fixture(profiles=['code']) {
     evidence
   };
   const seal=()=>({record,approvals:['owner','reviewer'].map(role=>attest(record,role,role,keys[role].privateKey))});
-  return {record,keys,seal,options:{artifact,evidenceBytes,trust}};
+  return {record,keys,seal,options:{artifact,evidenceBytes,trust,expected:{project:record.project,taskId:record.taskId,sourceRevision:record.provenance.sourceRevision,requiredProfiles:[...profiles],maxTier:4,minimumConsequence:'low'}}};
 }

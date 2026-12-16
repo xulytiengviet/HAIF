@@ -33,7 +33,7 @@ Bằng chứng từng loại phải gồm kết quả thật, cách chạy, phi�
 Đây là hướng dẫn tích hợp dự án khác, không xác nhận các repo đó đã cài HAIF.
 
 ## Gắn SDK vào CI của dự án
-- Pin commit HAIF đã duyệt (không lấy nhánh mutable); khóa trust registry, gate và quyết định expected context trong pipeline release được bảo vệ.
+- Pin commit HAIF đã duyệt (không lấy nhánh mutable); khóa trust registry, gate và quyết định expected context (project, task, source revision, requiredProfiles, maxTier, minimumConsequence) trong pipeline release được bảo vệ.
 - Copy AGENTS.md hoặc liên kết tới phiên bản immutable, huấn luyện nhóm theo OPERATIONS.
 - Build artifact (zip/binary/model/output JSON), ghi exact SHA. Không dùng hash thư mục tùy tiện: chuẩn hóa archive trước khi ký hoặc ký manifest từng file.
 - Chạy test dự án + checks chọn profile; lưu báo cáo thật bằng tên SHA-256 trong evidence-dir. Reviewer kiểm định nội dung, ký cùng hồ sơ. Tổ chức giữ public key theo định danh nhân sự và quyền; private key không đưa AI/CI PR.
