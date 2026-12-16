@@ -1,0 +1,28 @@
+{
+  "id": "haif-cvnss/1",
+  "status": "reference-candidate",
+  "oracle": {
+    "version": "5.0.0-audit-safe",
+    "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "baseRows": 758,
+    "totalPatchEntries": 336,
+    "ambiguityGroups": 56,
+    "explicitCanonicalPolicies": 56,
+    "criticalCollisionGroups": 5,
+    "silentReverseOverwrite": 0
+  },
+  "base27": {"alphabet": "abcdefghijklmnopqrstuvwxyz ", "order": "MSB-first", "trits": [-1, 0, 1]},
+  "crt108": {"moduli": [4, 27], "join": "(81*a+28*b)%108", "note": "108 mathematical residues; linguistic masks require separately versioned registry"},
+  "cdcT5": {"size": 5, "validBytes": [0, 242], "padding": -1},
+  "profiles": {
+    "application": ["requirements", "tests", "rights", "security"],
+    "code": ["requirements", "tests", "rights", "security"],
+    "algorithm": ["specification", "tests", "benchmark", "rights"],
+    "cvnss4": ["oracle", "ambiguity", "unicode", "tests", "rights"],
+    "base27": ["mapping", "roundtrip", "tests", "rights"],
+    "trit": ["numeric", "packing", "tests", "rights"],
+    "ring": ["ring-laws", "boundary", "tests", "rights"],
+    "model": ["dataset", "benchmark", "reproducibility", "tests", "rights"],
+    "research": ["sources", "methods", "reproducibility", "rights"]
+  }
+}

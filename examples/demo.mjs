@@ -1,0 +1,15 @@
+import {mkdtempSync,mkdirSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fixture} from '../tests/fixture.mjs';
+import {validate} from '../src/index.mjs';
+const f=fixture(['code','base27','trit','ring']);
+const dir=mkdtempSync(join(tmpdir(),'haif-demo-'));
+mkdirSync(join(dir,'evidence'));
+for(const [sha,b] of f.options.evidenceBytes)writeFileSync(join(dir,'evidence',sha),b);
+writeFileSync(join(dir,'artifact.txt'),f.options.artifact);
+writeFileSync(join(dir,'trust.json'),JSON.stringify(f.options.trust,null,2));
+writeFileSync(join(dir,'envelope.json'),JSON.stringify(f.seal(),null,2));
+console.log('Synthetic demo only (throwaway keys, no real certification): '+dir);
+console.log(validate(f.seal(),f.options));
+console.log('Verify: node src/cli.mjs verify "'+join(dir,'envelope.json')+'" "'+join(dir,'artifact.txt')+'" "'+join(dir,'evidence')+'" "'+join(dir,'trust.json')+'"');

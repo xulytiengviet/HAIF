@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {assertOracle,convertVerified} from '../src/core.mjs';
+const c=assertOracle(process.argv[2]);
+assert.equal(c.selfTest().ok,true);
+const r=convertVerified(c,'sẽ hề mồ mộ võ');
+assert.equal(r.cvss,'ses hed mod mof vos');
+assert.equal(r.ambiguities.length,5);
+assert.ok(r.ambiguities.every(a=>a.critical&&a.candidates.length===2));
+const decomposed='Vie\u0323\u0302t Nam';
+const d=convertVerified(c,decomposed);
+assert.equal(d.original,decomposed);
+assert.equal(d.normalized,decomposed.normalize('NFC'));
+assert.throws(()=>convertVerified(c,'\ud800'));
+console.log(JSON.stringify({oracle:c.audit(),selfTest:c.selfTest(),vectors:{criticalAmbiguities:r.ambiguities.length,exactOriginal:true,unicodeScalar:true},status:'PASS'},null,2));

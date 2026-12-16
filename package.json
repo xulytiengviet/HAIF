@@ -1,0 +1,11 @@
+{
+  "name": "@xulytiengviet/haif",
+  "version": "0.1.0",
+  "description": "Human-AI Integration Framework governance gate for CVNSS4.0 ecosystem",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "exports": {".": "./src/index.mjs", "./core": "./src/core.mjs"},
+  "bin": {"haif": "./src/cli.mjs"},
+  "scripts": {"test": "node --test tests/*.test.mjs", "demo": "node examples/demo.mjs", "audit:oracle": "node tests/oracle-check.mjs"}
+}
